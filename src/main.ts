@@ -1,5 +1,5 @@
 import { EditorView } from '@codemirror/view';
-import { MarkdownView, Notice, Plugin, requestUrl } from 'obsidian';
+import { type Editor, MarkdownView, Notice, Platform, Plugin, requestUrl } from 'obsidian';
 import { CompletionCache } from './cache';
 import {
 	ChatCompletionClient,
@@ -9,7 +9,7 @@ import {
 	sanitizeError,
 	type CompletionClient,
 } from './completion';
-import { createGhostExtension, notifyGhostSettings, type GhostHost, type StatusPhase } from './editor';
+import { acceptGhost, createGhostExtension, notifyGhostSettings, type GhostHost, type StatusPhase } from './editor';
 import { createObsidianHttp } from './http';
 import { PROVIDERS } from './providers';
 import {
@@ -52,13 +52,25 @@ export default class GhostCompletePlugin extends Plugin implements GhostHost {
 			},
 		});
 
-		this.statusBar = this.addStatusBarItem();
-		this.statusBar.addClass('ghost-complete-status');
-		this.statusBar.setAttr('aria-label', 'Toggle autocomplete');
-		this.statusBar.setAttr('title', 'Toggle autocomplete');
-		this.registerDomEvent(this.statusBar, 'click', () => {
-			void this.setEnabled(!this.settings.enabled);
+		this.addCommand({
+			id: 'accept-suggestion',
+			name: 'Accept suggestion',
+			icon: 'check',
+			editorCallback: (editor) => {
+				const view = editorViewOf(editor);
+				if (view && acceptGhost(view, 'all')) view.focus();
+			},
 		});
+
+		if (!Platform.isMobile) {
+			this.statusBar = this.addStatusBarItem();
+			this.statusBar.addClass('ghost-complete-status');
+			this.statusBar.setAttr('aria-label', 'Toggle autocomplete');
+			this.statusBar.setAttr('title', 'Toggle autocomplete');
+			this.registerDomEvent(this.statusBar, 'click', () => {
+				void this.setEnabled(!this.settings.enabled);
+			});
+		}
 
 		this.registerEditorExtension(createGhostExtension(this));
 		this.refreshStatus();
@@ -172,7 +184,7 @@ export default class GhostCompletePlugin extends Plugin implements GhostHost {
 		this.app.workspace.iterateAllLeaves((leaf) => {
 			const view = leaf.view;
 			if (!(view instanceof MarkdownView)) return;
-			const editorView = editorViewOf(view);
+			const editorView = editorViewOf(view.editor);
 			if (editorView) visit(editorView);
 		});
 	}
@@ -196,8 +208,8 @@ async function readSecretValue(storage: { getSecret?: (id: string) => unknown } 
 	}
 }
 
-function editorViewOf(view: MarkdownView): EditorView | null {
-	const candidate = (view.editor as { cm?: EditorView }).cm;
+function editorViewOf(editor: Editor): EditorView | null {
+	const candidate = (editor as { cm?: EditorView }).cm;
 	if (!candidate || typeof candidate.dispatch !== 'function') return null;
 	return candidate;
 }

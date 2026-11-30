@@ -13,6 +13,7 @@
 
 .ghost-complete-model-input {
 	width: 18em;
+	max-width: 100%;
 }
 
 .ghost-complete-settings-note {

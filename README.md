@@ -1,6 +1,6 @@
 # Ghost Complete
 
-Ghost Complete is a desktop [Obsidian](https://obsidian.md) community plugin that shows inline AI ghost text while you write Markdown, in the same spirit as GitHub Copilot in VS Code.
+Ghost Complete is an [Obsidian](https://obsidian.md) community plugin that shows inline AI ghost text while you write Markdown, in the same spirit as GitHub Copilot in VS Code.
 
 It is not affiliated with or endorsed by Dynalist Inc. Obsidian is a trademark of Dynalist Inc.
 
@@ -16,6 +16,10 @@ It is not affiliated with or endorsed by Dynalist Inc. Obsidian is a trademark o
 - Sends a limited window of text before the cursor and a smaller window after it. The prompt asks for the continuation only.
 - Continuing to type discards stale replies. A request already sent can finish and incur charges. At most two network requests can be outstanding. Rate-limited endpoints pause for Retry-After, or 30 seconds if unspecified.
 - A command, **Toggle autocomplete**, and a status-bar indicator turn autocomplete on and off. Click the status item to toggle it.
+
+## Mobile beta
+
+On iOS or Android, open Settings → Mobile and add **Ghost Complete: Accept suggestion** to the mobile toolbar. Move it near the front for easy access. In an editable Markdown note, type at least three characters with the default settings and pause. When ghost text appears, tap the check mark to insert the suggestion. Continuing to type dismisses it. Use the **Toggle autocomplete** command to pause or resume suggestions.
 
 ## Install for manual testing
 
