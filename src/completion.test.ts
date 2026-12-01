@@ -354,6 +354,21 @@ describe('CompletionSession', () => {
 		}
 	});
 
+	it.each([
+		['{"model":"provider/model-revision"}', 'Reported model: provider/model-revision'],
+		['{}', 'Requested model: selected/model'],
+		['', 'Requested model: selected/model'],
+		['{"model":"secret-test-key"}', 'Reported model: [redacted]'],
+	])('labels the model for a successful probe with body %j', async (body, expected) => {
+		const model = 'selected/model';
+		const apiKey = 'secret-test-key';
+		const request = buildChatRequest(input({ model, apiKey }));
+		const http: HttpPost = { post: async () => ({ status: 200, body }) };
+		const outcome = await probeConnection(http, request, apiKey, model);
+		expect(formatConnectionReport({ providerLabel: 'OpenRouter', keyFound: true, ...outcome }))
+			.toBe(`OpenRouter: key found: yes. HTTP 200. ${expected}`);
+	});
+
 	it('reports a connection test without revealing the key', async () => {
 		const apiKey = 'sk-or-v1_password_key';
 		const request = buildChatRequest(input({ apiKey }));
@@ -365,7 +380,7 @@ describe('CompletionSession', () => {
 				};
 			},
 		};
-		const outcome = await probeConnection(http, request, apiKey);
+		const outcome = await probeConnection(http, request, apiKey, input().model);
 		const report = formatConnectionReport({
 			providerLabel: 'OpenRouter',
 			keyFound: true,
