@@ -1,6 +1,6 @@
 # Ghost Complete
 
-Ghost Complete is a desktop [Obsidian](https://obsidian.md) community plugin that shows inline AI ghost text while you write Markdown, in the same spirit as GitHub Copilot in VS Code.
+Ghost Complete is an [Obsidian](https://obsidian.md) community plugin that shows inline AI ghost text while you write Markdown, in the same spirit as GitHub Copilot in VS Code.
 
 It is not affiliated with or endorsed by Dynalist Inc. Obsidian is a trademark of Dynalist Inc.
 
@@ -16,6 +16,10 @@ It is not affiliated with or endorsed by Dynalist Inc. Obsidian is a trademark o
 - Sends a limited window of text before the cursor and a smaller window after it. The prompt asks for the continuation only.
 - Continuing to type discards stale replies. A request already sent can finish and incur charges. At most two network requests can be outstanding. Rate-limited endpoints pause for Retry-After, or 30 seconds if unspecified.
 - A command, **Toggle autocomplete**, and a status-bar indicator turn autocomplete on and off. Click the status item to toggle it.
+
+## Mobile beta
+
+Open **Settings → Interface → Configure mobile toolbar** and add **Ghost Complete: Accept suggestion** to the mobile toolbar. Move it near the front for easy access. In an editable Markdown note, type at least three characters with the default settings and pause. When ghost text appears, tap the check mark to insert the suggestion. Continuing to type dismisses it. Use the **Toggle autocomplete** command to pause or resume suggestions.
 
 ## Install for manual testing
 
@@ -52,13 +56,21 @@ Autocomplete is on by default. Until the selected provider has a key, the status
 
 1. Create a key at [openrouter.ai/keys](https://openrouter.ai/keys).
 2. Choose **OpenRouter**. The plugin calls `https://openrouter.ai/api/v1/chat/completions` and fills the model with `google/gemini-2.5-flash-lite` (a current low-latency, low-cost model; thinking is off by default).
-3. Choose **OpenRouter API key** and link a secret from Obsidian's secret storage. Paste the key into that secret, not into plugin data. Only the secret id is saved in `data.json`. **Test connection** reports whether a key was found, the HTTP status, and the provider's error without showing the key.
+3. Under **OpenRouter API key**, tap **Link…** (or **Change**) and follow the picker steps below.
 
 ### Groq
 
 1. Create a key at [console.groq.com/keys](https://console.groq.com/keys).
 2. Choose **Groq**. The plugin calls `https://api.groq.com/openai/v1/chat/completions` and fills the model with `openai/gpt-oss-20b` (Groq's current fast, inexpensive production chat model). `llama-3.1-8b-instant` is no longer the developer-tier default.
-3. Link a different secret for **Groq API key**. That secret is separate from the OpenRouter one and is sent only to Groq.
+3. Under **Groq API key**, tap **Link…** (or **Change**). Use a separate secret for each provider.
+
+### Choose or add a saved key
+
+Obsidian opens its secret picker. Each row names a saved secret. You may recognize entries used by other plugins. Choose an entry only if you know it contains a key issued by the provider you selected.
+
+1. **Already saved the right key?** Tap the circle beside its name. The **Selected** badge shows which entry you are linking.
+2. **First time saving this key?** Tap **Add secret…**. Give it a recognizable name such as `ghost-complete-openrouter` or `ghost-complete-groq`. Paste your existing provider API key into the **secret** field and save the entry. Creating this entry stores a key you already have.
+3. In the picker, confirm the intended entry shows **Selected**, then tap **Save**. Back in Ghost Complete settings, tap **Test connection**. A successful test shows that a key was found and the provider returned HTTP 200.
 
 You can edit the model id after choosing a provider. Changing the provider again replaces the model with that provider's suggested default.
 

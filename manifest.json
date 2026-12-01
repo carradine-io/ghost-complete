@@ -5,5 +5,5 @@
 	"minAppVersion": "1.13.2",
 	"description": "Inline AI ghost-text autocomplete for Markdown notes, using OpenRouter or Groq.",
 	"author": "James Hicks",
-	"isDesktopOnly": true
+	"isDesktopOnly": false
 }
