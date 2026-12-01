@@ -341,13 +341,8 @@ function firstRecord(value: unknown): Record<string, unknown> | null {
 	return null;
 }
 
-function unknownItems(value: unknown): unknown[] {
-	if (!Array.isArray(value)) return [];
-	const items: unknown[] = [];
-	for (let index = 0; index < value.length; index += 1) {
-		items.push(value.at(index));
-	}
-	return items;
+function unknownItems(value: unknown): readonly unknown[] {
+	return Array.isArray(value) ? value : [];
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
