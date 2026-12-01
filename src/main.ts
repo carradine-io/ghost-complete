@@ -143,7 +143,7 @@ export default class GhostCompletePlugin extends Plugin implements GhostHost {
 			suffix: '',
 			maxTokens: 1,
 		});
-		const outcome = await probeConnection(this.http, request, resolved.apiKey);
+		const outcome = await probeConnection(this.http, request, resolved.apiKey, resolved.model);
 		return formatConnectionReport({
 			providerLabel,
 			keyFound: true,

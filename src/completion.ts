@@ -158,11 +158,21 @@ export async function probeConnection(
 	http: HttpPost,
 	request: ChatHttpRequest,
 	apiKey: string,
+	requestedModel: string,
 ): Promise<Pick<ConnectionReport, 'status' | 'providerMessage'>> {
 	try {
 		const response = await http.post(request.url, request.headers, request.body, new AbortController().signal);
 		if (response.status >= 200 && response.status < 300) {
-			return { status: response.status, providerMessage: '' };
+			let detail = `Requested model: ${requestedModel}`;
+			try {
+				const body: unknown = JSON.parse(response.body);
+				if (isRecord(body) && typeof body.model === 'string' && body.model.trim()) {
+					detail = `Reported model: ${body.model.trim()}`;
+				}
+			} catch {
+				// Some successful probes omit JSON metadata.
+			}
+			return { status: response.status, providerMessage: redactSecrets(detail, [apiKey]) };
 		}
 		return {
 			status: response.status,
