@@ -3,6 +3,11 @@ import { PROVIDERS, type ProviderId } from './providers';
 import { parseBoundedInt, selectProvider, type GhostCompleteSettings } from './settings';
 import type GhostCompletePlugin from './main';
 
+const OPENROUTER_PRESETS = {
+	[PROVIDERS.openrouter.defaultModel]: 'Gemini 2.5 Flash Lite (default)',
+	'deepseek/deepseek-v4.1-flash-1017': 'DeepSeek V4.1 Flash 1017',
+};
+
 const NUMBER_BOUNDS = {
 	minTypedChars: { min: 0, max: 100, fallback: 3 },
 	debounceMs: { min: 50, max: 5000, fallback: 400 },
@@ -24,6 +29,15 @@ export class GhostCompleteSettingTab extends PluginSettingTab {
 
 	getSettingDefinitions(): SettingDefinitionItem[] {
 		const provider = PROVIDERS[this.plugin.settings.provider];
+		const presets: SettingDefinitionItem[] = provider.id === 'openrouter' ? [{
+			name: 'Model presets',
+			desc: 'Choose a preset to fill in the model ID below.',
+			control: {
+				type: 'dropdown',
+				key: 'modelPreset',
+				options: { '': 'Choose a preset…', ...OPENROUTER_PRESETS },
+			},
+		}] : [];
 		return [
 			{
 				name: 'Keys stay with their provider',
@@ -61,6 +75,7 @@ export class GhostCompleteSettingTab extends PluginSettingTab {
 					void this.runConnectionTest();
 				},
 			},
+			...presets,
 			{
 				name: 'Model',
 				desc: `Suggested for ${provider.label}: ${provider.defaultModel}. Edit this after choosing a provider if you want a different model id.`,
@@ -106,6 +121,8 @@ export class GhostCompleteSettingTab extends PluginSettingTab {
 				return settings.enabled;
 			case 'provider':
 				return settings.provider;
+			case 'modelPreset':
+				return '';
 			case 'model':
 				return settings.model;
 			case 'openrouterSecretId':
@@ -145,6 +162,13 @@ export class GhostCompleteSettingTab extends PluginSettingTab {
 			case 'provider':
 				if (value === 'openrouter' || value === 'groq') {
 					selectProvider(settings, value);
+					await this.plugin.saveSettings();
+					this.update();
+				}
+				return;
+			case 'modelPreset':
+				if (settings.provider === 'openrouter' && typeof value === 'string' && Object.prototype.hasOwnProperty.call(OPENROUTER_PRESETS, value)) {
+					settings.model = value;
 					await this.plugin.saveSettings();
 					this.update();
 				}
