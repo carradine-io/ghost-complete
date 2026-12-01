@@ -1,6 +1,6 @@
 {
 	"name": "ghost-complete",
-	"version": "0.3.0",
+	"version": "0.3.1",
 	"description": "Inline AI ghost-text autocomplete for Obsidian.",
 	"main": "main.js",
 	"type": "module",
