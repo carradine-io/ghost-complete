@@ -19,7 +19,7 @@ It is not affiliated with or endorsed by Dynalist Inc. Obsidian is a trademark o
 
 ## Mobile beta
 
-On iOS or Android, open Settings → Mobile and add **Ghost Complete: Accept suggestion** to the mobile toolbar. Move it near the front for easy access. In an editable Markdown note, type at least three characters with the default settings and pause. When ghost text appears, tap the check mark to insert the suggestion. Continuing to type dismisses it. Use the **Toggle autocomplete** command to pause or resume suggestions.
+Open **Settings → Interface → Configure mobile toolbar** and add **Ghost Complete: Accept suggestion** to the mobile toolbar. Move it near the front for easy access. In an editable Markdown note, type at least three characters with the default settings and pause. When ghost text appears, tap the check mark to insert the suggestion. Continuing to type dismisses it. Use the **Toggle autocomplete** command to pause or resume suggestions.
 
 ## Install for manual testing
 
