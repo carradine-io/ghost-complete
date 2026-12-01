@@ -15,11 +15,16 @@ It is not affiliated with or endorsed by Dynalist Inc. Obsidian is a trademark o
 - The provider dropdown fills in that provider's suggested model. The model stays a text field, so you can change the id.
 - Sends a limited window of text before the cursor and a smaller window after it. The prompt asks for the continuation only.
 - Continuing to type discards stale replies. A request already sent can finish and incur charges. At most two network requests can be outstanding. Rate-limited endpoints pause for Retry-After, or 30 seconds if unspecified.
-- A command, **Toggle autocomplete**, and a status-bar indicator turn autocomplete on and off. Click the status item to toggle it.
+- A command, **Toggle autocomplete**, and a desktop status-bar indicator turn autocomplete on and off. Click the status item to toggle it.
 
-## Mobile beta
+## Use Ghost Complete on mobile
 
-Open **Settings → Interface → Configure mobile toolbar** and add **Ghost Complete: Accept suggestion** to the mobile toolbar. Move it near the front for easy access. In an editable Markdown note, type at least three characters with the default settings and pause. When ghost text appears, tap the check mark to insert the suggestion. Continuing to type dismisses it. Use the **Toggle autocomplete** command to pause or resume suggestions.
+1. Open **Settings → Community plugins**, install **Ghost Complete**, and enable it.
+2. Open **Settings → Ghost Complete**, choose OpenRouter or Groq, and link a saved secret containing that provider's API key. Tap **Test connection** to check the key and model.
+3. Open **Settings → Interface → Configure mobile toolbar**. Find **Ghost Complete: Accept suggestion** and add it to the toolbar. Move its check mark near the front so you can reach it while typing.
+4. Open a Markdown note in editing mode. With the default settings, type at least three characters and pause. When the gray suggestion appears, tap the **check mark** above the keyboard to insert it. To dismiss it, keep typing.
+
+The **Ghost Complete: Toggle autocomplete** command pauses or resumes suggestions. The **Accept suggestion** command inserts the visible suggestion.
 
 ## Install for manual testing
 
@@ -50,7 +55,7 @@ Reload Obsidian (or restart it). The plugin needs Obsidian 1.13.2 or newer. Open
 
 Open **Settings → Ghost Complete**.
 
-Autocomplete is on by default. Until the selected provider has a key, the status bar reads **Ghost: no key** and no request is sent.
+Autocomplete is on by default. Requests begin once the selected provider has a usable key. On desktop, the status bar shows **Ghost: no key** while a key is missing.
 
 ### OpenRouter
 
@@ -72,7 +77,7 @@ Obsidian opens its secret picker. Each row names a saved secret. You may recogni
 2. **First time saving this key?** Tap **Add secret…**. Give it a recognizable name such as `ghost-complete-openrouter` or `ghost-complete-groq`. Paste your existing provider API key into the **secret** field and save the entry. Creating this entry stores a key you already have.
 3. In the picker, confirm the intended entry shows **Selected**, then tap **Save**. Back in Ghost Complete settings, tap **Test connection**. A successful test shows that a key was found and the provider returned HTTP 200.
 
-You can edit the model id after choosing a provider. Changing the provider again replaces the model with that provider's suggested default.
+Under **Model presets**, OpenRouter users can choose Gemini 2.5 Flash Lite or DeepSeek V4.1 Flash 1017. You can also type a model ID. Changing the provider again replaces the model with that provider's suggested default.
 
 Then open a note in Source mode or Live Preview and type. After the debounce, grey ghost text appears at the cursor.
 
